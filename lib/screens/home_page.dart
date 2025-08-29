@@ -1,9 +1,9 @@
 import 'package:amo/screens/article_screen.dart';
 import 'package:amo/screens/colors.dart';
+import 'package:amo/screens/dashboard_screen.dart';
+import 'package:amo/screens/meal_screen.dart';
 import 'package:amo/screens/settings_page.dart';
 import 'package:flutter/material.dart';
-
-import 'set_goals.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -16,9 +16,9 @@ class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
 
   final List<Widget> _pages = [
-    const GoalsPage(),
-    const articleScreen(),
-    const ProfilePage(),
+    const DashboardScreen(),
+    const ArticleScreen(),
+    const MealPlanScreen(),
     const SettingsPage(),
     const ProfilePage(),
   ];

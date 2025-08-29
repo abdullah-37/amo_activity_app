@@ -1,14 +1,14 @@
 import 'package:amo/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
-class articleScreen extends StatefulWidget {
-  const articleScreen({super.key});
+class ArticleScreen extends StatefulWidget {
+  const ArticleScreen({super.key});
 
   @override
-  State<articleScreen> createState() => _articleScreenState();
+  State<ArticleScreen> createState() => _ArticleScreenState();
 }
 
-class _articleScreenState extends State<articleScreen> {
+class _ArticleScreenState extends State<ArticleScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -1,3 +1,5 @@
+import 'package:amo/screens/colors.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class NotificationSettingsPage extends StatefulWidget {
@@ -12,7 +14,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   bool fasting = true;
   bool mealReminders = true;
   bool waterIntake = true;
-  bool educationalTips = false;
+  bool educationalTips = true;
   bool caloriesIntake = true;
 
   @override
@@ -22,32 +24,35 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
-        ),
+
         title: const Text("Settings", style: TextStyle(color: Colors.black)),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: Colors.black),
+            icon: Image.asset(
+              'assets/icons/settings.png',
+              height: 20,
+              width: 20,
+            ),
             onPressed: () {},
           ),
+          SizedBox(width: 10),
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(15.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "Notification",
+              "Notifications",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
             // Card with options
             Container(
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -63,7 +68,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                 children: [
                   _buildSwitchTile(
                     icon: Image.asset(
-                      "assets/icons/notification.png",
+                      "assets/icons/notification1.png",
                       width: 20,
                       height: 20,
                     ),
@@ -149,10 +154,12 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
               Text(label, style: const TextStyle(fontSize: 16)),
             ],
           ),
-          Switch(
+
+          CupertinoSwitch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: Colors.green,
+            activeTrackColor: AppColors.green, // track color when ON
+            // inactiveTrackColor: Colors., // track color when OFF
           ),
         ],
       ),
