@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 
+import '../screens/water_tracker_screen.dart';
 import '../utils/app_colors.dart';
 
 class WaterTracker extends StatefulWidget {
-  const WaterTracker({super.key});
+  final dynamic goal;
+
+  const WaterTracker({super.key, required int initialIntake, required this. goal});
 
   @override
   State<WaterTracker> createState() => _WaterTrackerState();
@@ -61,8 +64,8 @@ class _WaterTrackerState extends State<WaterTracker>
           /// Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text(
+            children: [
+              const Text(
                 "Water Tracker",
                 style: TextStyle(
                   fontSize: 16,
@@ -70,10 +73,23 @@ class _WaterTrackerState extends State<WaterTracker>
                   color: Colors.black,
                 ),
               ),
-              Icon(
-                Icons.arrow_forward,
-                color: Color(0xFF4CAF50),
-                size: 20,
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => WaterTrackerScreen(
+                        goal: goal,
+                        initialIntake: waterIntake,
+                      ), // navigate to new screen
+                    ),
+                  );
+                },
+                child: const Icon(
+                  Icons.arrow_forward,
+                  color: Color(0xFF4CAF50),
+                  size: 20,
+                ),
               ),
             ],
           ),

@@ -1,6 +1,6 @@
-import 'package:amo/screens/colors.dart';
 import 'package:amo/screens/custom_text.dart';
 import 'package:amo/screens/feedback.dart';
+import 'package:amo/utils/colors.dart';
 import 'package:flutter/material.dart';
 
 class RecipeDetailPage extends StatelessWidget {

@@ -1,7 +1,10 @@
+// widgets/daily_summary.dart
+import 'package:amo/screens/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-import '../utils/app_colors.dart';
+
+import '../screens/fasting_chart_screen.dart';
 
 class DailySummary extends StatelessWidget {
   const DailySummary({super.key});
@@ -13,6 +16,9 @@ class DailySummary extends StatelessWidget {
     double goal = 76;
     double percent = (start - weight) / (start - goal);
 
+    // Prevent invalid percent (negative or > 1)
+    percent = percent.clamp(0.0, 1.0);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -22,6 +28,7 @@ class DailySummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          /// Header
           Row(
             children: [
               Text(
@@ -32,19 +39,28 @@ class DailySummary extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Icon(
-                Icons.arrow_forward,
-                color: AppColors.green,
-                size: 20,
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const FastingChartScreen(),
+                    ),
+                  );
+                },
+                child: Icon(
+                  Icons.arrow_forward,
+                  color: AppColors.green,
+                  size: 20,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          Divider(
-            color: Colors.grey.shade300,
-            thickness: 1,
-          ),
+          Divider(color: Colors.grey.shade300, thickness: 1),
           const SizedBox(height: 10),
+
+          /// Current Weight Row
           Row(
             children: [
               Text(
@@ -81,7 +97,10 @@ class DailySummary extends StatelessWidget {
               const Icon(Icons.edit_outlined, size: 20),
             ],
           ),
-          const SizedBox(height: 10),Center(
+          const SizedBox(height: 10),
+
+          /// Progress Bar
+          Center(
             child: SizedBox(
               width: MediaQuery.of(context).size.width * 0.9,
               child: LinearPercentIndicator(
@@ -96,15 +115,17 @@ class DailySummary extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+
+          /// Start & Goal
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Starting: 100.0 kg",
+                "Starting: ${start.toStringAsFixed(1)} kg",
                 style: GoogleFonts.josefinSans(color: Colors.grey),
               ),
               Text(
-                "Goal: 76 kg",
+                "Goal: ${goal.toStringAsFixed(1)} kg",
                 style: GoogleFonts.josefinSans(color: Colors.grey),
               ),
             ],

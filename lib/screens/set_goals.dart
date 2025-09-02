@@ -1,5 +1,5 @@
-import 'package:amo/screens/colors.dart';
 import 'package:amo/screens/fasting_plan1.dart';
+import 'package:amo/utils/colors.dart';
 import 'package:flutter/material.dart';
 
 class Goal {

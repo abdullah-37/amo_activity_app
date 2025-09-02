@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:amo/screens/colors.dart';
+import 'package:amo/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

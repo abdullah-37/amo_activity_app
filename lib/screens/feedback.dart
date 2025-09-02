@@ -1,6 +1,6 @@
-import 'package:amo/screens/colors.dart';
 import 'package:amo/screens/custom_text.dart';
 import 'package:amo/screens/multi_color_slider.dart';
+import 'package:amo/utils/colors.dart';
 import 'package:flutter/material.dart';
 
 class FeedbackDialog extends StatefulWidget {
